@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lakes &amp; Alps — A Retirement Journey · June 16–24, 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1f2a37;
+    --muted: #5b6776;
+    --paper: #fbf8f3;
+    --card: #ffffff;
+    --lake: #2f6f8f;
+    --lake-dark: #1d4e66;
+    --alpine: #8a2c2c;
+    --gold: #b8924a;
+    --line: #e7e0d4;
+    --italy: #2f7a4f;
+    --swiss: #c0392b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  h1, h2, h3, .serif { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; }
+  a { color: var(--lake); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    align-items: flex-end;
+    color: #fff;
+    background: #1d4e66 center/cover no-repeat;
+    background-image:
+      linear-gradient(180deg, rgba(10,25,40,.15) 0%, rgba(10,25,40,.75) 100%),
+      url("images/lake-como.jpg");
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; padding: 0 28px 72px; width: 100%; }
+  .eyebrow { letter-spacing: .28em; text-transform: uppercase; font-size: .78rem; font-weight: 500; opacity: .9; }
+  .hero h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: 1; margin: 14px 0 10px; }
+  .hero p.sub { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(1.3rem, 2.6vw, 1.8rem); margin: 0 0 28px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .pill {
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.35);
+    backdrop-filter: blur(6px);
+    padding: 8px 16px; border-radius: 999px; font-size: .9rem;
+  }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(251,248,243,.94); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; gap: 6px; overflow-x: auto; padding: 10px 20px; max-width: 1100px; margin: 0 auto; }
+  nav a {
+    white-space: nowrap; text-decoration: none; color: var(--muted);
+    font-size: .85rem; padding: 6px 12px; border-radius: 999px;
+  }
+  nav a:hover { background: #efe8dc; color: var(--ink); }
+
+  section { max-width: 1100px; margin: 0 auto; padding: 72px 28px 24px; }
+  .section-title { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0 0 6px; }
+  .section-lede { color: var(--muted); margin: 0 0 32px; max-width: 720px; }
+
+  /* ---------- ROUTE ---------- */
+  .route {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+  }
+  .stop { padding: 26px 22px; border-right: 1px solid var(--line); position: relative; }
+  .stop:last-child { border-right: 0; }
+  .stop .flag { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; }
+  .stop.it .flag { color: var(--italy); }
+  .stop.ch .flag { color: var(--swiss); }
+  .stop h3 { font-size: 1.6rem; margin: 6px 0 2px; }
+  .stop .nights { font-size: .9rem; color: var(--muted); }
+  .stop .how { margin-top: 12px; font-size: .82rem; color: var(--lake-dark); }
+
+  /* ---------- FLIGHTS ---------- */
+  .flights { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .flight {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px;
+  }
+  .flight .label { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .flight .route-line { display: flex; align-items: center; gap: 14px; margin: 10px 0; }
+  .flight .code { font-family: "Cormorant Garamond", serif; font-size: 2.4rem; font-weight: 600; }
+  .flight .arrow { flex: 1; height: 1px; background: var(--line); position: relative; }
+  .flight .arrow::after { content: "✈"; position: absolute; left: 50%; top: -12px; transform: translateX(-50%); color: var(--gold); background: var(--card); padding: 0 6px; }
+  .flight .detail { color: var(--muted); font-size: .92rem; }
+
+  /* ---------- DAYS ---------- */
+  .chapter {
+    margin: 64px 0 24px; display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px;
+  }
+  .chapter h2 { font-size: clamp(2rem, 4vw, 2.6rem); margin: 0; }
+  .chapter .country { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+  .chapter.it .country { color: var(--italy); }
+  .chapter.ch .country { color: var(--swiss); }
+
+  .day {
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 0;
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+    margin-bottom: 28px; box-shadow: 0 10px 30px -18px rgba(31,42,55,.35);
+  }
+  .day:nth-of-type(even) .photo { order: 2; }
+  .photo {
+    min-height: 340px; background: linear-gradient(135deg, #2f6f8f, #8fb7c9) center/cover no-repeat;
+    position: relative;
+  }
+  .photo.alps { background-image: linear-gradient(135deg, #46576b, #c9d6e2); }
+  .photo .cap {
+    position: absolute; left: 14px; bottom: 14px; color: #fff; font-size: .78rem;
+    background: rgba(0,0,0,.42); padding: 4px 10px; border-radius: 999px;
+  }
+  .content { padding: 30px 32px; }
+  .date { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .content h3 { font-size: 2rem; margin: 4px 0 4px; line-height: 1.15; }
+  .content .tagline { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.2rem; color: var(--muted); margin: 0 0 18px; }
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline li { display: grid; grid-template-columns: 74px 1fr; gap: 12px; padding: 8px 0; border-top: 1px dashed var(--line); font-size: .95rem; }
+  .timeline li:first-child { border-top: 0; }
+  .timeline .t { font-weight: 500; color: var(--lake-dark); font-size: .85rem; padding-top: 2px; }
+  .timeline b { font-weight: 600; }
+  .stay {
+    margin-top: 18px; display: flex; gap: 10px; align-items: center;
+    background: #f5efe4; border-radius: 12px; padding: 10px 14px; font-size: .9rem;
+  }
+  .stay .icon { font-size: 1.1rem; }
+  .tip { margin-top: 12px; font-size: .86rem; color: var(--muted); border-left: 3px solid var(--gold); padding-left: 12px; }
+
+  /* ---------- TRAIN FEATURE ---------- */
+  .feature {
+    margin: 10px 0 34px; border-radius: 22px; overflow: hidden; color: #fff;
+    background: linear-gradient(120deg, #13344a 0%, #1d4e66 55%, #2f6f8f 100%);
+  }
+  .feature-top { padding: 36px 36px 10px; }
+  .feature .eyebrow { color: #e9d7ae; }
+  .feature h3 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 6px 0; }
+  .feature p { max-width: 760px; opacity: .92; }
+  .legs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px; background: rgba(255,255,255,.18); margin-top: 18px; }
+  .leg { background: rgba(10,30,45,.55); padding: 22px 24px; }
+  .leg .n { font-family: "Cormorant Garamond", serif; font-size: 2.2rem; color: #e9d7ae; line-height: 1; }
+  .leg h4 { margin: 8px 0 4px; font-weight: 600; font-size: 1rem; }
+  .leg p { margin: 0; font-size: .88rem; opacity: .85; }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,.18); }
+  .gallery div { height: 200px; background: #2f6f8f center/cover no-repeat; position: relative; }
+  .gallery div span { position: absolute; left: 10px; bottom: 10px; font-size: .75rem; background: rgba(0,0,0,.45); padding: 3px 9px; border-radius: 999px; }
+
+
+  /* ---------- HONEGG FEATURE ---------- */
+  .honegg { margin: 0 0 34px; border-radius: 22px; overflow: hidden; background: #1b2530; color: #fff; }
+  .honegg-hero { position: relative; min-height: 460px; background: #3a4a5a center/cover no-repeat; display: flex; align-items: flex-end; }
+  .honegg-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(10,18,28,.85) 100%); }
+  .honegg-hero .txt { position: relative; padding: 34px 36px; max-width: 760px; }
+  .honegg-hero .eyebrow { color: #f1d9a8; }
+  .honegg-hero h3 { font-size: clamp(2rem, 4vw, 3rem); margin: 6px 0; }
+  .honegg-hero p { margin: 0; opacity: .92; }
+  .honegg-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1px; background: rgba(255,255,255,.15); }
+  .honegg-grid div { height: 240px; background: #3a4a5a center/cover no-repeat; position: relative; }
+  .honegg-grid span { position: absolute; left: 10px; bottom: 10px; font-size: .75rem; background: rgba(0,0,0,.5); padding: 3px 9px; border-radius: 999px; }
+  .honegg-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: rgba(255,255,255,.15); }
+  .honegg-notes div { background: #1b2530; padding: 20px 24px; font-size: .9rem; }
+  .honegg-notes b { display: block; color: #f1d9a8; font-weight: 600; margin-bottom: 4px; }
+  .credit { font-size: .72rem; color: rgba(255,255,255,.55); padding: 10px 24px 14px; background: #1b2530; }
+  @media (max-width: 820px) { .honegg-grid { grid-template-columns: 1fr; } .honegg-hero { min-height: 340px; } }
+
+  /* ---------- HOTELS ---------- */
+  .hotels { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .hotel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .hotel .img { height: 150px; background: linear-gradient(135deg, #b8924a, #e9d7ae) center/cover no-repeat; }
+  .hotel .body { padding: 18px 20px 22px; }
+  .hotel .where { font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .hotel h4 { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; margin: 4px 0; }
+  .hotel .dates { font-size: .88rem; color: var(--muted); }
+  .hotel p { font-size: .88rem; margin: 10px 0 0; }
+
+  /* ---------- CHECKLIST ---------- */
+  .checklist { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 10px 26px; }
+  .checklist label { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid var(--line); cursor: pointer; }
+  .checklist label:first-child { border-top: 0; }
+  .checklist input { margin-top: 5px; accent-color: var(--lake); width: 18px; height: 18px; }
+  .checklist small { display: block; color: var(--muted); }
+
+  footer { text-align: center; padding: 60px 20px 80px; color: var(--muted); }
+  footer .serif { font-size: 1.8rem; color: var(--ink); font-style: italic; }
+
+  @media (max-width: 820px) {
+    .day { grid-template-columns: 1fr; }
+    .day:nth-of-type(even) .photo { order: 0; }
+    .photo { min-height: 240px; }
+    .gallery { grid-template-columns: 1fr; }
+    .stop { border-right: 0; border-bottom: 1px solid var(--line); }
+  }
+  @media print {
+    nav { display: none; }
+    .hero { min-height: 60vh; }
+    .day, .feature, .hotel { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">A Retirement Celebration · June 16 – 24, 2027</div>
+    <h1>Lakes &amp; Alps</h1>
+    <p class="sub">Eight nights from the shores of Lake Como to the top of Europe</p>
+    <div class="hero-meta">
+      <span class="pill">🇮🇹 Lake Como</span>
+      <span class="pill">🚆 Gotthard Panorama Express</span>
+      <span class="pill">🇨🇭 Lucerne</span>
+      <span class="pill">🏔 Wengen &amp; the Jungfrau</span>
+      <span class="pill">🌆 Zurich</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#route">Route</a>
+    <a href="#flights">Flights</a>
+    <a href="#como">Lake Como</a>
+    <a href="#gotthard">Gotthard Express</a>
+    <a href="#lucerne">Lucerne</a>
+    <a href="#honegg">Villa Honegg</a>
+    <a href="#wengen">Wengen</a>
+    <a href="#zurich">Zurich</a>
+    <a href="#hotels">Hotels</a>
+    <a href="#checklist">Checklist</a>
+  </div>
+</nav>
+
+<!-- ================= ROUTE ================= -->
+<section id="route">
+  <h2 class="section-title">The Journey at a Glance</h2>
+  <p class="section-lede">One direction, no backtracking. A slow start on the lake, a scenic train-and-boat crossing into Switzerland, then a climb into the high Alps before one last evening in Zurich.</p>
+  <div class="route">
+    <div class="stop it">
+      <div class="flag">Italy</div>
+      <h3>Lake Como</h3>
+      <div class="nights">3 nights · Jun 16–19</div>
+      <div class="how">Private driver from Linate · ~1h15</div>
+    </div>
+    <div class="stop ch">
+      <div class="flag">Switzerland</div>
+      <h3>Lucerne</h3>
+      <div class="nights">2 nights · Jun 19–21</div>
+      <div class="how">Gotthard Panorama Express · train + boat</div>
+    </div>
+    <div class="stop ch">
+      <div class="flag">Switzerland</div>
+      <h3>Wengen</h3>
+      <div class="nights">2 nights · Jun 21–23</div>
+      <div class="how">Luzern–Interlaken Express + cogwheel train · ~2h45</div>
+    </div>
+    <div class="stop ch">
+      <div class="flag">Switzerland</div>
+      <h3>Zurich</h3>
+      <div class="nights">1 night · Jun 23–24</div>
+      <div class="how">Direct train from the Alps · ~2h45</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FLIGHTS ================= -->
+<section id="flights">
+  <h2 class="section-title">Flights</h2>
+  <p class="section-lede">Booked and confirmed.</p>
+  <div class="flights">
+    <div class="flight">
+      <div class="label">Outbound · Tue Jun 15 → Wed Jun 16</div>
+      <div class="route-line"><span class="code">BDL</span><span class="arrow"></span><span class="code">LIN</span></div>
+      <div class="detail">Aer Lingus via Dublin · <b>Arrive Milan Linate 10:40 am</b>, Wed June 16. Passport control at Linate (Ireland isn't in the Schengen area).</div>
+    </div>
+    <div class="flight">
+      <div class="label">Return · Thu Jun 24</div>
+      <div class="route-line"><span class="code">ZRH</span><span class="arrow"></span><span class="code">FRA</span></div>
+      <div class="detail">Lufthansa · <b>Depart Zurich 9:25 am</b>, then the 747 upper deck home from Frankfurt. Exit passport control is in Frankfurt.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ITINERARY ================= -->
+<section id="itinerary" style="padding-top:24px">
+
+  <!-- LAKE COMO -->
+  <div class="chapter it" id="como"><h2>Lake Como</h2><span class="country">Italy · 3 nights</span></div>
+
+  <article class="day">
+    <div class="photo" style="background-image:url(images/menaggio.jpg)"><span class="cap">Menaggio</span></div>
+    <div class="content">
+      <div class="date">Day 1 · Wednesday, June 16</div>
+      <h3>Benvenuti a Como</h3>
+      <p class="tagline">Arrive, exhale, and let the lake do the rest.</p>
+      <ul class="timeline">
+        <li><span class="t">10:40</span><span>Land at <b>Milan Linate</b>. Passport control and bags.</span></li>
+        <li><span class="t">~11:30</span><span>Private driver north to Menaggio, about 1h15 along the lake.</span></li>
+        <li><span class="t">~1:00 pm</span><span>Long lakeside lunch on the promenade. Try <b>risotto with perch</b> (risotto al pesce persico), the lake's signature dish.</span></li>
+        <li><span class="t">Afternoon</span><span>Check in, nap, and stroll Menaggio's flat lakefront and little old town.</span></li>
+        <li><span class="t">Evening</span><span>Aperitivo at sunset as the light turns gold over Bellagio. Early night.</span></li>
+      </ul>
+      <div class="stay"><span class="icon">🏨</span><span><b>Hotel du Lac, Menaggio</b>, right on the lakefront by the ferry pier</span></div>
+      <div class="tip">Ask the hotel for early check-in ahead of time, and give the driver your flight number.</div>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="photo" style="background-image:url(images/balbianello.jpg)"><span class="cap">Villa del Balbianello</span></div>
+    <div class="content">
+      <div class="date">Day 2 · Thursday, June 17</div>
+      <h3>Villas &amp; Gardens by Boat</h3>
+      <p class="tagline">The lake's grand houses, reached the way they were meant to be: by water.</p>
+      <ul class="timeline">
+        <li><span class="t">Morning</span><span><b>Villa Carlotta</b> in Tremezzo. Terraced gardens at peak bloom, with azaleas, rhododendrons and lemon trees, plus a neoclassical art collection.</span></li>
+        <li><span class="t">Late morning</span><span>Boat taxi to <b>Villa del Balbianello</b>, the loggia on a wooded point that's often called the most beautiful spot on the lake.</span></li>
+        <li><span class="t">Afternoon</span><span>Ferry to <b>Bellagio</b>, the "pearl of the lake." Lunch on the water, silk shops and gelato.</span></li>
+        <li><span class="t">Evening</span><span>Ferry back (about 15 minutes) and dinner in Menaggio.</span></li>
+      </ul>
+      <div class="tip">Buy a <b>mid-lake day pass</b> for the ferries. Bellagio's lanes are steep staircases, so stay along the flat waterfront.</div>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="photo" style="background-image:url(images/varenna.jpg)"><span class="cap">Varenna</span></div>
+    <div class="content">
+      <div class="date">Day 3 · Friday, June 18</div>
+      <h3>La Dolce Vita</h3>
+      <p class="tagline">Wooden boats, fresh pasta, and a long golden evening.</p>
+      <ul class="timeline">
+        <li><span class="t">Morning</span><span><b>Private vintage wooden-boat tour</b>, Riva-style, around the three branches of the lake. Pass the villas, waterfalls and fishing villages.</span></li>
+        <li><span class="t">Midday</span><span><b>Cooking class with lunch</b>: hand-made pasta, tiramisu and local wine.</span></li>
+        <li><span class="t">Afternoon</span><span>Optional ferry to <b>Varenna</b> for its colorful harbor and the lakeside walk (Passeggiata degli Innamorati). Or just enjoy the hotel.</span></li>
+        <li><span class="t">Evening</span><span>Farewell-to-Italy dinner on a terrace over the water.</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- GOTTHARD -->
+  <div class="chapter ch" id="gotthard"><h2>Into Switzerland</h2><span class="country">The scenic crossing</span></div>
+
+  <div class="feature">
+    <div class="feature-top">
+      <div class="eyebrow">Day 4 · Saturday, June 19</div>
+      <h3>The Gotthard Panorama Express</h3>
+      <p>The trip's travel day doubles as one of its highlights. You ride a first-class panoramic train over the historic Gotthard mountain line, through spiral tunnels and past the little church of Wassen (which you'll see three times from different heights). Then you step aboard a lake steamer for a cruise across Lake Lucerne, through William Tell country, ending in the heart of Lucerne.</p>
+    </div>
+    <div class="legs">
+      <div class="leg"><div class="n">1</div><h4>Menaggio → Lugano</h4><p>Private car, about 45 minutes. Bring passports for the border.</p></div>
+      <div class="leg"><div class="n">2</div><h4>Panoramic train</h4><p>Lugano → Flüelen, about 2 hours, with floor-to-ceiling windows on the old Gotthard mountain line.</p></div>
+      <div class="leg"><div class="n">3</div><h4>Lake steamer</h4><p>Flüelen → Lucerne, about 2h45, with lunch on board and past Tell's Chapel.</p></div>
+      <div class="leg"><div class="n">4</div><h4>Arrive Lucerne</h4><p>The boat docks next to the station. Your hotel is just across the street.</p></div>
+    </div>
+    <div class="gallery">
+      <div style="background-image:url(images/gotthard-train.jpg)"><span>The Gotthard line</span></div>
+      <div style="background-image:url(images/wassen.jpg)"><span>Wassen church</span></div>
+      <div style="background-image:url(images/lake-lucerne.jpg)"><span>Lake Lucerne</span></div>
+    </div>
+  </div>
+
+  <!-- LUCERNE -->
+  <div class="chapter ch" id="lucerne"><h2>Lucerne</h2><span class="country">Switzerland · 2 nights</span></div>
+
+  <article class="day">
+    <div class="photo" style="background-image:url(images/chapel-bridge.jpg)"><span class="cap">Chapel Bridge</span></div>
+    <div class="content">
+      <div class="date">Day 4 · Saturday, June 19 (evening)</div>
+      <h3>The City of Lights on the Lake</h3>
+      <p class="tagline">Medieval bridges, painted façades and mountain backdrops.</p>
+      <ul class="timeline">
+        <li><span class="t">~5:00 pm</span><span>Step off the steamer and check in across the street.</span></li>
+        <li><span class="t">Evening</span><span>Walk the <b>Chapel Bridge</b> (Kapellbrücke), Europe's oldest covered wooden bridge, with its flower boxes and painted panels. Then wander the Old Town squares.</span></li>
+        <li><span class="t">Dinner</span><span>Riverside along the Reuss. Try <b>Luzerner Chügelipastete</b>, the city's classic puff-pastry dish.</span></li>
+      </ul>
+      <div class="stay"><span class="icon">🏨</span><span><b>Hotel Monopol Luzern</b>, opposite the station and boat pier</span></div>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="photo" style="background-image:url(images/lion.jpg)"><span class="cap">The Lion Monument</span></div>
+    <div class="content">
+      <div class="date">Day 5 · Sunday, June 20</div>
+      <h3>Old Town &amp; a Spa Day Above the Lake</h3>
+      <p class="tagline">A gentle morning in town, then an afternoon of pure indulgence.</p>
+      <ul class="timeline">
+        <li><span class="t">Morning</span><span><b>Lion Monument</b>, the dying lion carved into the rock in memory of the Swiss Guards. Mark Twain called it "the saddest and most moving piece of rock in the world."</span></li>
+        <li><span class="t">Late morning</span><span>Optional: the <b>Musegg Wall</b> towers, or a Swiss chocolate shop.</span></li>
+        <li><span class="t">~12:30</span><span>Car to <b>Villa Honegg</b> on the Bürgenstock ridge, about 25 minutes.</span></li>
+        <li><span class="t">Afternoon</span><span><b>Spa day</b>: lunch on the terrace, then the famous heated infinity pool that hangs above Lake Lucerne. If you feel like it, walk the flat <b>Felsenweg</b> cliff path to the <b>Hammetschwand Lift</b>, Europe's highest outdoor elevator.</span></li>
+        <li><span class="t">Evening</span><span>Sunset dinner at Honegg, then a car back to Lucerne.</span></li>
+      </ul>
+      <div class="tip">Confirm with Villa Honegg that they offer day-spa access to non-guests on Sunday, June 20, and book early.</div>
+    </div>
+  </article>
+
+
+  <div class="honegg" id="honegg">
+    <div class="honegg-hero" style="background-image:url('https://www.villa-honegg.ch/media/content/fullwidth-imagetext/Villa_Honegg_Pool_2017_DSC3279_PRINT_RGB_3_752ZW1e.jpg.2000x0_q85.jpg'), url('images/honegg-ridge.jpg')">
+      <div class="txt">
+        <div class="eyebrow">Day 5 · Sunday, June 20 · The Spa Day</div>
+        <h3>Villa Honegg</h3>
+        <p>High on the Bürgenstock ridge, 900 metres above Lake Lucerne. The heated outdoor infinity pool appears to pour straight into the lake, and the terrace looks across the water to the peaks of central Switzerland.</p>
+      </div>
+    </div>
+    <div class="honegg-grid">
+      <div style="background-image:url('https://www.villa-honegg.ch/media/content/video_image_mobile/mobile-image_LDXvTou.jpg'), url('images/honegg-ridge.jpg')"><span>The heated infinity pool</span></div>
+      <div style="background-image:url('https://www.villa-honegg.ch/media/preview-image/FG_VillaHonegg_E222_AdakI9R.jpg'), url('images/honegg-ridge.jpg')"><span>Sunset on the ridge</span></div>
+      <div style="background-image:url('images/honegg-ridge.jpg')"><span>The view south from the Bürgenstock</span></div>
+    </div>
+    <div class="honegg-notes">
+      <div><b>Getting there</b>About 25 minutes by car from Hotel Monopol. Ask the hotel to arrange it.</div>
+      <div><b>The pool</b>Heated all year and open to the sky, with lake and mountain views from the water.</div>
+      <div><b>Lunch &amp; dinner</b>The terrace for lunch, then stay for sunset over the lake.</div>
+      <div><b>Optional stroll</b>The flat Felsenweg cliff path to the Hammetschwand Lift, Europe's highest outdoor elevator.</div>
+    </div>
+    <div class="credit">Pool, terrace and sunset photos © Hotel Villa Honegg (villa-honegg.ch). Ridge photo: Asurnipal, CC BY-SA 4.0, via Wikimedia Commons.</div>
+  </div>
+
+  <!-- WENGEN -->
+  <div class="chapter ch" id="wengen"><h2>Wengen &amp; the Jungfrau</h2><span class="country">Switzerland · 2 nights</span></div>
+
+  <article class="day">
+    <div class="photo alps" style="background-image:url(images/wengen.jpg)"><span class="cap">Wengen</span></div>
+    <div class="content">
+      <div class="date">Day 6 · Monday, June 21 · Summer Solstice</div>
+      <h3>Up Into the Alps</h3>
+      <p class="tagline">A car-free village facing the Eiger, Mönch and Jungfrau, on the longest day of the year.</p>
+      <ul class="timeline">
+        <li><span class="t">~7:30</span><span><b>Luzern–Interlaken Express</b> over the Brünig Pass, past turquoise lakes and waterfalls.</span></li>
+        <li><span class="t">~9:30</span><span>Change at Interlaken Ost and Lauterbrunnen for the <b>cogwheel train</b> up to Wengen.</span></li>
+        <li><span class="t">~10:15</span><span>Drop the bags at the hotel and <b>check the webcams</b>.</span></li>
+        <li><span class="t">If clear</span><span>Go straight up to <b>Jungfraujoch, the "Top of Europe"</b> (3,454 m): the Ice Palace, the Sphinx observation deck and the Aletsch Glacier. Return via the <b>Eiger Express</b> gondola to Grindelwald.</span></li>
+        <li><span class="t">If cloudy</span><span>Take the cable car to <b>Männlichen</b> for the flat Royal Walk, and save the summit for tomorrow.</span></li>
+        <li><span class="t">Evening</span><span>Daylight lasts until about 9:30 pm. Have a drink on the terrace watching alpenglow on the Jungfrau.</span></li>
+      </ul>
+      <div class="stay"><span class="icon">🏨</span><span><b>Grand Hotel Belvedere, Wengen</b>, a historic Belle Époque hotel with Jungfrau views</span></div>
+      <div class="tip">Altitude: take it slow at the top, drink water, and check with a doctor about any heart or lung conditions.</div>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="photo alps" style="background-image:url(images/lauterbrunnen.jpg)"><span class="cap">Lauterbrunnen Valley</span></div>
+    <div class="content">
+      <div class="date">Day 7 · Tuesday, June 22</div>
+      <h3>Waterfalls &amp; a Spinning Summit</h3>
+      <p class="tagline">The valley of 72 waterfalls, and lunch above the clouds.</p>
+      <ul class="timeline">
+        <li><span class="t">Morning</span><span>If Jungfraujoch hasn't happened yet, go now. Otherwise take the <b>Schilthorn</b> cable car to <b>Piz Gloria</b>, where the revolving restaurant shows you 200+ peaks over lunch.</span></li>
+        <li><span class="t">Afternoon</span><span>Stop in <b>Mürren</b>, a car-free cliff village, for coffee with a view. Then see <b>Staubbach Falls</b> in Lauterbrunnen, or <b>Trümmelbach Falls</b> inside the mountain, reached by a tunnel elevator.</span></li>
+        <li><span class="t">Fun option</span><span><b>Tandem paragliding</b> over the valley, for the bold.</span></li>
+        <li><span class="t">Evening</span><span><b>Farewell fondue</b> in Wengen with the Jungfrau glowing pink at sunset.</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ZURICH -->
+  <div class="chapter ch" id="zurich"><h2>Zurich</h2><span class="country">Switzerland · 1 night</span></div>
+
+  <article class="day">
+    <div class="photo" style="background-image:url(images/zurich.jpg)"><span class="cap">Zurich Old Town</span></div>
+    <div class="content">
+      <div class="date">Day 8 · Wednesday, June 23</div>
+      <h3>A Last Evening on the Limmat</h3>
+      <p class="tagline">From mountain air to a stylish lakeside city.</p>
+      <ul class="timeline">
+        <li><span class="t">Morning</span><span>Slow breakfast with the view. If it's clear, take one last ride up to Männlichen.</span></li>
+        <li><span class="t">~12:00</span><span>Train from Wengen to Zurich via Interlaken and Bern, about 2h45.</span></li>
+        <li><span class="t">Afternoon</span><span>Check in, then stroll <b>Bahnhofstrasse</b> and lakeside <b>Bürkliplatz</b>. See the <b>Fraumünster</b>'s Chagall windows and the view from <b>Lindenhof</b>.</span></li>
+        <li><span class="t">Evening</span><span>Celebration dinner in the Old Town by the river.</span></li>
+      </ul>
+      <div class="stay"><span class="icon">🏨</span><span><b>Park Hyatt Zurich</b>, steps from Bahnhofstrasse and the lake</span></div>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="photo" style="background-image:url(images/zrh.jpg)"><span class="cap">Homeward</span></div>
+    <div class="content">
+      <div class="date">Day 9 · Thursday, June 24</div>
+      <h3>Auf Wiedersehen</h3>
+      <p class="tagline">Home with a lifetime of stories.</p>
+      <ul class="timeline">
+        <li><span class="t">~7:00</span><span>Taxi from the Park Hyatt to Zurich Airport, about 20–25 minutes. Or tram to Zurich HB, then a 12-minute train.</span></li>
+        <li><span class="t">9:25</span><span>Lufthansa to Frankfurt, then the <b>747 upper deck</b> home.</span></li>
+      </ul>
+      <div class="tip">The Swiss Travel Pass ends June 23. Buy a single airport train ticket in the SBB app, or take a taxi.</div>
+    </div>
+  </article>
+</section>
+
+<!-- ================= HOTELS ================= -->
+<section id="hotels">
+  <h2 class="section-title">Where We'll Stay</h2>
+  <p class="section-lede">Four hotels, each one right where the day begins.</p>
+  <div class="hotels">
+    <div class="hotel">
+      <div class="img" style="background-image:url(images/lake-como.jpg)"></div>
+      <div class="body">
+        <div class="where">Menaggio · Lake Como</div>
+        <h4>Hotel du Lac</h4>
+        <div class="dates">Jun 16 – 19 · 3 nights</div>
+        <p>On the lakefront by the ferry pier, so Bellagio and Varenna are 15 minutes away by boat. Ask for a lake-view room with a balcony.</p>
+      </div>
+    </div>
+    <div class="hotel">
+      <div class="img" style="background-image:url(images/chapel-bridge.jpg)"></div>
+      <div class="body">
+        <div class="where">Lucerne</div>
+        <h4>Hotel Monopol Luzern</h4>
+        <div class="dates">Jun 19 – 21 · 2 nights</div>
+        <p>Across from the station and boat pier: walk off the Gotthard steamer to your room, and walk to the train for Wengen.</p>
+      </div>
+    </div>
+    <div class="hotel">
+      <div class="img" style="background-image:url(images/jungfrau.jpg)"></div>
+      <div class="body">
+        <div class="where">Wengen · Bernese Oberland</div>
+        <h4>Grand Hotel Belvedere</h4>
+        <div class="dates">Jun 21 – 23 · 2 nights</div>
+        <p>A historic grand hotel facing the Jungfrau. Ask for a Jungfrau-view room and whether they collect luggage from the station.</p>
+      </div>
+    </div>
+    <div class="hotel">
+      <div class="img" style="background-image:url(images/bahnhofstrasse.jpg)"></div>
+      <div class="body">
+        <div class="where">Zurich</div>
+        <h4>Park Hyatt Zurich</h4>
+        <div class="dates">Jun 23 – 24 · 1 night</div>
+        <p>Modern luxury near Bahnhofstrasse and the lake, about 20–25 minutes from the airport by taxi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHECKLIST ================= -->
+<section id="checklist">
+  <h2 class="section-title">Booking Checklist</h2>
+  <p class="section-lede">Tick these off as you go.</p>
+  <div class="checklist">
+    <label><input type="checkbox" checked><span><b>Flights</b>: BDL → LIN (Jun 16) and ZRH → FRA → home (Jun 24)<small>Confirm 747 upper-deck seats show on the reservation.</small></span></label>
+    <label><input type="checkbox"><span><b>Gotthard Panorama Express</b>, Sat June 19, Lugano → Lucerne, 1st class<small>Confirm it runs that day. A seat reservation is required even with a Swiss Travel Pass.</small></span></label>
+    <label><input type="checkbox"><span><b>Hotel du Lac Menaggio</b>, Jun 16–19<small>Request early check-in and a lake-view room.</small></span></label>
+    <label><input type="checkbox"><span><b>Hotel Monopol Luzern</b>, Jun 19–21</span></label>
+    <label><input type="checkbox"><span><b>Grand Hotel Belvedere Wengen</b>, Jun 21–23<small>Ask about a Jungfrau-view room and station luggage pickup.</small></span></label>
+    <label><input type="checkbox"><span><b>Park Hyatt Zurich</b>, Jun 23–24</span></label>
+    <label><input type="checkbox"><span><b>Villa Honegg spa day</b>, Sun June 20<small>Confirm day access for non-guests, plus lunch and dinner reservations.</small></span></label>
+    <label><input type="checkbox"><span><b>Private drivers</b><small>Linate → Menaggio (Jun 16) · Menaggio → Lugano (Jun 19) · Lucerne ⇄ Honegg (Jun 20)</small></span></label>
+    <label><input type="checkbox"><span><b>Swiss Travel Pass</b>, 5 days, 1st class, June 19–23<small>Jungfraujoch and Schilthorn are discounted, not free.</small></span></label>
+    <label><input type="checkbox"><span><b>Lake Como experiences</b>: wooden-boat tour and cooking class (Jun 18)</span></label>
+    <label><input type="checkbox"><span><b>Jungfraujoch tickets</b>, flexible, so you can pick the clearer day (Jun 21 or 22)</span></label>
+  </div>
+</section>
+
+<footer>
+  <div class="serif">Happy retirement, Mom.</div>
+  <p>With love, Kevin &amp; Olivia · June 2027</p>
+  <p style="font-size:.75rem;max-width:700px;margin:24px auto 0">Destination photos via Wikimedia Commons under their respective Creative Commons licenses. Villa Honegg photos © Hotel Villa Honegg.</p>
+</footer>
+
+
+</body>
+</html>
