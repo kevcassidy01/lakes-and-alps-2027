@@ -176,6 +176,23 @@
   .credit { font-size: .72rem; color: rgba(255,255,255,.55); padding: 10px 24px 14px; background: #1b2530; }
   @media (max-width: 820px) { .honegg-grid { grid-template-columns: 1fr; } .honegg-hero { min-height: 340px; } }
 
+
+  /* ---------- EXPERIENCES ---------- */
+  .exp-group { margin: 40px 0 14px; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+  .exp-group.it { color: var(--italy); } .exp-group.ch { color: var(--swiss); }
+  .exps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+  .exp { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 30px -22px rgba(31,42,55,.4); }
+  .exp .img { height: 200px; background: #8fb7c9 center/cover no-repeat; position: relative; }
+  .exp .badge { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,.92); color: var(--ink); font-size: .72rem; font-weight: 600; letter-spacing: .08em; padding: 4px 10px; border-radius: 999px; }
+  .exp .badge.star { background: var(--gold); color: #fff; }
+  .exp .body { padding: 18px 22px 22px; flex: 1; display: flex; flex-direction: column; }
+  .exp .when { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .exp h4 { font-family: "Cormorant Garamond", serif; font-size: 1.55rem; margin: 4px 0 8px; line-height: 1.15; }
+  .exp p { font-size: .9rem; margin: 0 0 12px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .facts span { font-size: .76rem; background: #f5efe4; border-radius: 999px; padding: 4px 10px; }
+  .exp .book { font-size: .8rem; color: var(--muted); border-top: 1px dashed var(--line); margin-top: 12px; padding-top: 10px; }
+
   /* ---------- HOTELS ---------- */
   .hotels { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
   .hotel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
@@ -238,6 +255,7 @@
     <a href="#honegg">Villa Honegg</a>
     <a href="#wengen">Wengen</a>
     <a href="#zurich">Zurich</a>
+    <a href="#experiences">Experiences</a>
     <a href="#hotels">Hotels</a>
     <a href="#checklist">Checklist</a>
   </div>
@@ -310,7 +328,7 @@
         <li><span class="t">~11:30</span><span>Private driver north to Menaggio, about 1h15 along the lake.</span></li>
         <li><span class="t">~1:00 pm</span><span>Long lakeside lunch on the promenade. Try <b>risotto with perch</b> (risotto al pesce persico), the lake's signature dish.</span></li>
         <li><span class="t">Afternoon</span><span>Check in, nap, and stroll Menaggio's flat lakefront and little old town.</span></li>
-        <li><span class="t">Evening</span><span>Aperitivo at sunset as the light turns gold over Bellagio. Early night.</span></li>
+        <li><span class="t">Evening</span><span>Aperitivo at sunset as the light turns gold over Bellagio, or take an optional <b>sunset aperitivo cruise</b>. Early night.</span></li>
       </ul>
       <div class="stay"><span class="icon">🏨</span><span><b>Hotel du Lac, Menaggio</b>, right on the lakefront by the ferry pier</span></div>
       <div class="tip">Ask the hotel for early check-in ahead of time, and give the driver your flight number.</div>
@@ -340,8 +358,8 @@
       <h3>La Dolce Vita</h3>
       <p class="tagline">Wooden boats, fresh pasta, and a long golden evening.</p>
       <ul class="timeline">
-        <li><span class="t">Morning</span><span><b>Private vintage wooden-boat tour</b>, Riva-style, around the three branches of the lake. Pass the villas, waterfalls and fishing villages.</span></li>
-        <li><span class="t">Midday</span><span><b>Cooking class with lunch</b>: hand-made pasta, tiramisu and local wine.</span></li>
+        <li><span class="t">Morning</span><span><b>Private vintage Riva boat tour</b> (see Experiences), around the three branches of the lake. Pass the villas, waterfalls and fishing villages.</span></li>
+        <li><span class="t">Midday</span><span><b>Pasta cooking class with lunch</b>: hand-made pasta, tiramisu and local wine.</span></li>
         <li><span class="t">Afternoon</span><span>Optional ferry to <b>Varenna</b> for its colorful harbor and the lakeside walk (Passeggiata degli Innamorati). Or just enjoy the hotel.</span></li>
         <li><span class="t">Evening</span><span>Farewell-to-Italy dinner on a terrace over the water.</span></li>
       </ul>
@@ -396,7 +414,7 @@
       <p class="tagline">A gentle morning in town, then an afternoon of pure indulgence.</p>
       <ul class="timeline">
         <li><span class="t">Morning</span><span><b>Lion Monument</b>, the dying lion carved into the rock in memory of the Swiss Guards. Mark Twain called it "the saddest and most moving piece of rock in the world."</span></li>
-        <li><span class="t">Late morning</span><span>Optional: the <b>Musegg Wall</b> towers, or a Swiss chocolate shop.</span></li>
+        <li><span class="t">Late morning</span><span><b>Swiss chocolate workshop</b> in the Old Town: make your own bar to take home.</span></li>
         <li><span class="t">~12:30</span><span>Car to <b>Villa Honegg</b> on the Bürgenstock ridge, about 25 minutes.</span></li>
         <li><span class="t">Afternoon</span><span><b>Spa day</b>: lunch on the terrace, then the famous heated infinity pool that hangs above Lake Lucerne. If you feel like it, walk the flat <b>Felsenweg</b> cliff path to the <b>Hammetschwand Lift</b>, Europe's highest outdoor elevator.</span></li>
         <li><span class="t">Evening</span><span>Sunset dinner at Honegg, then a car back to Lucerne.</span></li>
@@ -478,6 +496,7 @@
         <li><span class="t">Morning</span><span>Slow breakfast with the view. If it's clear, take one last ride up to Männlichen.</span></li>
         <li><span class="t">~12:00</span><span>Train from Wengen to Zurich via Interlaken and Bern, about 2h45.</span></li>
         <li><span class="t">Afternoon</span><span>Check in, then stroll <b>Bahnhofstrasse</b> and lakeside <b>Bürkliplatz</b>. See the <b>Fraumünster</b>'s Chagall windows and the view from <b>Lindenhof</b>.</span></li>
+        <li><span class="t">~4:30 pm</span><span><b>Lake Zurich boat cruise</b> from Bürkliplatz, covered by your Swiss Travel Pass.</span></li>
         <li><span class="t">Evening</span><span>Celebration dinner in the Old Town by the river.</span></li>
       </ul>
       <div class="stay"><span class="icon">🏨</span><span><b>Park Hyatt Zurich</b>, steps from Bahnhofstrasse and the lake</span></div>
@@ -497,6 +516,155 @@
       <div class="tip">The Swiss Travel Pass ends June 23. Buy a single airport train ticket in the SBB app, or take a taxi.</div>
     </div>
   </article>
+</section>
+
+
+<!-- ================= EXPERIENCES ================= -->
+<section id="experiences">
+  <h2 class="section-title">Signature Experiences</h2>
+  <p class="section-lede">Private, fun, once-in-a-lifetime moments, chosen to be easy on the legs. Prices are rough estimates for planning, so confirm them when you book.</p>
+  <div class="exp-group it">Lake Como · Italy</div>
+  <div class="exps">
+      <div class="exp">
+        <div class="img" style="background-image:url(images/riva.jpg)"><span class="badge star">★ Signature</span></div>
+        <div class="body">
+          <div class="when">Day 3 · Fri June 18 · Morning</div>
+          <h4>Private Vintage Riva Boat Tour</h4>
+          <p>Glide across the lake in a gleaming mahogany Riva, the classic Italian runabout. A private captain takes you past Villa del Balbianello, Comacina island, the waterfalls of Nesso and fishing villages you can only properly see from the water.</p>
+          <div class="facts"><span>⏱ 2 hours</span><span>💶 ~€400–700 per boat</span><span>👵 Easy: step aboard at the pier</span><span>🥂 Ask for prosecco on board</span></div>
+          <div class="book">Book early for June. Ask Hotel du Lac to arrange pickup at the Menaggio pier.</div>
+        </div>
+      </div>
+      <div class="exp">
+        <div class="img" style="background-image:url(images/tagliatelle.jpg)"><span class="badge star">★ Signature</span></div>
+        <div class="body">
+          <div class="when">Day 3 · Fri June 18 · Midday</div>
+          <h4>Pasta Cooking Class &amp; Lunch</h4>
+          <p>Roll fresh pasta by hand with a local chef, learn a proper ragù or lake-fish sauce, and finish with tiramisu. Then sit down to eat what you made, with local wine and a lake view.</p>
+          <div class="facts"><span>⏱ 3–4 hours</span><span>💶 ~€120–200 per person</span><span>👵 Seated &amp; relaxed</span><span>🍷 Wine included</span></div>
+          <div class="book">Many classes are held in a family villa or farmhouse above the lake, with transport included. Mention dietary needs when booking.</div>
+        </div>
+      </div>
+      <div class="exp">
+        <div class="img" style="background-image:url(images/balbianello.jpg)"><span class="badge">Culture</span></div>
+        <div class="body">
+          <div class="when">Day 2 · Thu June 17</div>
+          <h4>Villas &amp; Gardens by Water Taxi</h4>
+          <p>A private water taxi links Villa Carlotta’s terraced gardens with Villa del Balbianello’s loggia on its wooded point. Arriving by boat spares you the steep footpath to Balbianello.</p>
+          <div class="facts"><span>⏱ Half day</span><span>💶 Taxi ~€60–100 + entry ~€15–25 pp</span><span>👵 Some garden slopes</span></div>
+          <div class="book">Balbianello may need timed entry and can close on certain weekdays, so check before you go.</div>
+        </div>
+      </div>
+      <div class="exp">
+        <div class="img" style="background-image:url(images/tiramisu.jpg)"><span class="badge">Evening</span></div>
+        <div class="body">
+          <div class="when">Day 1 or Day 3 · Sunset</div>
+          <h4>Sunset Aperitivo Cruise</h4>
+          <p>As the light turns gold over Bellagio, take a small-boat cruise with an Aperol spritz in hand. It’s an easy first-evening treat while you shake off jet lag.</p>
+          <div class="facts"><span>⏱ 1–1.5 hours</span><span>💶 ~€60–120 pp shared, or private</span></div>
+          <div class="book">June sunsets are around 9:15 pm. Book a 7:30–8:00 pm departure.</div>
+        </div>
+      </div>
+      <div class="exp">
+        <div class="img" style="background-image:url(images/lake-como.jpg)"><span class="badge">Bucket List</span></div>
+        <div class="body">
+          <div class="when">Optional · Day 2 or 3</div>
+          <h4>Seaplane Flight Over the Lake</h4>
+          <p>Take off from the water in Como town for a scenic flight over the whole Y-shaped lake and the Alps beyond. It’s one of the most unusual ways to see it.</p>
+          <div class="facts"><span>⏱ ~30 min flight</span><span>💶 ~€150–300 pp</span><span>🚗 ~1h drive to Como town</span></div>
+          <div class="book">Flights depend on the weather, so book a flexible slot.</div>
+        </div>
+      </div>
+  </div>
+  <div class="exp-group ch">Lucerne · Switzerland</div>
+  <div class="exps">
+      <div class="exp">
+        <div class="img" style="background-image:url(images/chocolate.jpg)"><span class="badge">Fun</span></div>
+        <div class="body">
+          <div class="when">Day 5 · Sun June 20 · Morning</div>
+          <h4>Swiss Chocolate Workshop</h4>
+          <p>Make and taste your own Swiss chocolate in Lucerne’s Old Town: temper it, mould it, and decorate a bar to take home. It’s a fun, hands-on hour before the spa.</p>
+          <div class="facts"><span>⏱ 1–1.5 hours</span><span>💶 ~CHF 40–90 pp</span><span>👵 Seated</span></div>
+          <div class="book">Confirm there’s a Sunday session, since some shops close or have shorter hours on Sundays.</div>
+        </div>
+      </div>
+      <div class="exp">
+        <div class="img" style="background-image:url(images/lake-lucerne.jpg)"><span class="badge">Optional</span></div>
+        <div class="body">
+          <div class="when">Day 5 · Alternative</div>
+          <h4>Mt. Pilatus Golden Round Trip</h4>
+          <p>Take a lake steamer to Alpnachstad, ride the world’s steepest cogwheel railway to the summit, then come down by cable car and gondola. Swap it in if the weather is perfect and you’d rather do a mountain than the spa.</p>
+          <div class="facts"><span>⏱ 5–6 hours</span><span>💶 Discounted with Swiss Travel Pass</span><span>👵 Easy, no hiking</span></div>
+          <div class="book">The cogwheel railway runs roughly May to November.</div>
+        </div>
+      </div>
+  </div>
+  <div class="exp-group ch">Wengen &amp; the Jungfrau · Switzerland</div>
+  <div class="exps">
+      <div class="exp">
+        <div class="img" style="background-image:url(images/jungfraujoch.jpg)"><span class="badge star">★ Signature</span></div>
+        <div class="body">
+          <div class="when">Day 6 or 7 · Clearest day</div>
+          <h4>Jungfraujoch: Top of Europe</h4>
+          <p>The train tunnels through the Eiger to Europe’s highest railway station at 3,454 m. At the top are the Ice Palace, the Sphinx terrace and the 22 km Aletsch Glacier. Come back down on the Eiger Express gondola.</p>
+          <div class="facts"><span>⏱ Full day</span><span>💶 ~CHF 150–250 pp with pass discount</span><span>⛰ 3,454 m: go slow</span></div>
+          <div class="book">Check the webcams that morning and pick the clearer of June 21 or 22.</div>
+        </div>
+      </div>
+      <div class="exp">
+        <div class="img" style="background-image:url(images/piz-gloria.jpg)"><span class="badge">Iconic</span></div>
+        <div class="body">
+          <div class="when">Day 7 · Tue June 22</div>
+          <h4>Schilthorn &amp; the Revolving Restaurant</h4>
+          <p>Ride the cable car to the 2,970 m summit and have lunch at Piz Gloria while the room slowly turns past the Eiger, Mönch, Jungfrau and 200 other peaks. The James Bond exhibit is fun too.</p>
+          <div class="facts"><span>⏱ Half day</span><span>💶 Discounted with pass</span><span>👵 Cable car all the way</span></div>
+          <div class="book">Stop in car-free Mürren on the way down for coffee on the cliff edge.</div>
+        </div>
+      </div>
+      <div class="exp">
+        <div class="img" style="background-image:url(images/trummelbach.jpg)"><span class="badge">Unique</span></div>
+        <div class="body">
+          <div class="when">Day 7 · Afternoon</div>
+          <h4>Trümmelbach Falls</h4>
+          <p>Ten glacier waterfalls thunder inside the mountain, reached by a tunnel elevator. It’s unlike anything else in the Alps, and a good plan for a cloudy day.</p>
+          <div class="facts"><span>⏱ 1–1.5 hours</span><span>💶 ~CHF 15 pp</span><span>👵 Lift up, but some stairs</span></div>
+          <div class="book">Bring a light jacket, since the spray is cool and damp.</div>
+        </div>
+      </div>
+      <div class="exp">
+        <div class="img" style="background-image:url(images/paragliding.jpg)"><span class="badge">Adventure</span></div>
+        <div class="body">
+          <div class="when">Optional · Any clear day</div>
+          <h4>Tandem Paragliding Over the Valley</h4>
+          <p>Fly off a mountainside with a certified pilot and float above Lauterbrunnen’s waterfalls. Or watch from the meadow while someone braver goes up.</p>
+          <div class="facts"><span>⏱ ~20 min flight, 2h total</span><span>💶 ~CHF 170–260 pp</span><span>📸 Photo/video add-on</span></div>
+          <div class="book">Flights depend on the weather, so book a flexible slot.</div>
+        </div>
+      </div>
+      <div class="exp">
+        <div class="img" style="background-image:url(images/fondue.jpg)"><span class="badge">Evening</span></div>
+        <div class="body">
+          <div class="when">Day 7 · Farewell dinner</div>
+          <h4>Fondue Night in the Mountains</h4>
+          <p>Bubbling cheese, crusty bread, a glass of Swiss white, and the Jungfrau glowing pink at sunset make a classic Alpine farewell.</p>
+          <div class="facts"><span>⏱ Evening</span><span>💶 ~CHF 35–60 pp</span></div>
+          <div class="book">Reserve a table with a view at Grand Hotel Belvedere or a chalet restaurant in Wengen.</div>
+        </div>
+      </div>
+  </div>
+  <div class="exp-group ch">Zurich · Switzerland</div>
+  <div class="exps">
+      <div class="exp">
+        <div class="img" style="background-image:url(images/lake-zurich.jpg)"><span class="badge">Relaxed</span></div>
+        <div class="body">
+          <div class="when">Day 8 · Wed June 23 · Late afternoon</div>
+          <h4>Lake Zurich Boat Cruise</h4>
+          <p>Take an easy round-trip cruise from Bürkliplatz, steps from the Park Hyatt, past lakeside villas with the Alps on the horizon. It’s a calm last look at Switzerland.</p>
+          <div class="facts"><span>⏱ ~1.5 hours, short round trip</span><span>💶 Covered by Swiss Travel Pass</span><span>👵 Very easy</span></div>
+          <div class="book">Boats leave Bürkliplatz regularly in summer. Just show your pass.</div>
+        </div>
+      </div>
+  </div>
 </section>
 
 <!-- ================= HOTELS ================= -->
@@ -557,7 +725,11 @@
     <label><input type="checkbox"><span><b>Villa Honegg spa day</b>, Sun June 20<small>Confirm day access for non-guests, plus lunch and dinner reservations.</small></span></label>
     <label><input type="checkbox"><span><b>Private drivers</b><small>Linate → Menaggio (Jun 16) · Menaggio → Lugano (Jun 19) · Lucerne ⇄ Honegg (Jun 20)</small></span></label>
     <label><input type="checkbox"><span><b>Swiss Travel Pass</b>, 5 days, 1st class, June 19–23<small>Jungfraujoch and Schilthorn are discounted, not free.</small></span></label>
-    <label><input type="checkbox"><span><b>Lake Como experiences</b>: wooden-boat tour and cooking class (Jun 18)</span></label>
+    <label><input type="checkbox"><span><b>Private Riva boat tour</b>, Fri June 18 morning<small>Pickup at the Menaggio pier.</small></span></label>
+    <label><input type="checkbox"><span><b>Pasta cooking class with lunch</b>, Fri June 18<small>Mention any dietary needs.</small></span></label>
+    <label><input type="checkbox"><span><b>Chocolate workshop</b>, Sun June 20 morning, Lucerne<small>Confirm a Sunday session.</small></span></label>
+    <label><input type="checkbox"><span><b>Fondue farewell dinner</b>, Tue June 22, Wengen<small>Reserve a table with a view.</small></span></label>
+    <label><input type="checkbox"><span><b>Optional extras</b><small>Sunset aperitivo cruise · seaplane flight · tandem paragliding</small></span></label>
     <label><input type="checkbox"><span><b>Jungfraujoch tickets</b>, flexible, so you can pick the clearer day (Jun 21 or 22)</span></label>
   </div>
 </section>
